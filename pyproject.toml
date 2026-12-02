@@ -19,11 +19,11 @@ api = ["openai>=1.0"]
 dev = ["pytest>=7.0"]
 
 [project.scripts]
-aegis = "aegis.eval.runner:main"
+aegis-oversight = "aegis_oversight.eval.runner:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["aegis*"]
+include = ["aegis_oversight*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

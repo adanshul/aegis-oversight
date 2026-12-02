@@ -1,4 +1,4 @@
-from aegis.log.hashchain import HashChainLog
+from aegis_oversight.log.hashchain import HashChainLog
 
 
 def test_chain_verifies_when_intact():

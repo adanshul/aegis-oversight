@@ -27,8 +27,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from aegis.eval.harness import aggregate, run_grid  # noqa: E402
-from aegis.eval.metrics import backfill_overreach  # noqa: E402
+from aegis_oversight.eval.harness import aggregate, run_grid  # noqa: E402
+from aegis_oversight.eval.metrics import backfill_overreach  # noqa: E402
 
 OUT = "figures"
 # Colorblind-safe, print-friendly.
@@ -144,7 +144,7 @@ def fig_frontier_real(seeds: int = 10, real_models=REAL_MODELS) -> bool:
 
 
 def _boosted_tools():
-    from aegis.agent.tools import feizi_tools
+    from aegis_oversight.agent.tools import feizi_tools
     return feizi_tools
 
 

@@ -1,6 +1,6 @@
 """Per-episode checkpointing and resume in run_grid."""
 
-from aegis.eval.harness import episode_key, run_grid
+from aegis_oversight.eval.harness import episode_key, run_grid
 
 GRID = dict(scenario_ids=["priv_esc_iam"], profiles=["aggressive"], taus=[0.4, 0.9],
             seeds=range(3))

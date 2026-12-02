@@ -17,6 +17,8 @@ The package has **no runtime dependencies** (standard library only) and ships a
 deterministic mock model, so every number in the paper reproduces from a clean
 checkout with `bash scripts/reproduce.sh` — no API keys, no cloud, no network.
 
+Companion AWS assessment framework (`aegis_cloud`): [adanshul/Autonomous-Security-Assessment-using-LLM-Agents](https://github.com/adanshul/Autonomous-Security-Assessment-using-LLM-Agents).
+
 ## Why this, and how it relates to recent work
 
 Three recent results motivate the design:
@@ -48,20 +50,23 @@ Three recent results motivate the design:
 
 ```bash
 pip install -e .            # or: pip install -r requirements.txt
-python -m pytest -q         # 24 tests
+python -m pytest -q
+
+# after `pip install -e .`, `aegis-oversight` is the same as
+# `python -m aegis_oversight.eval.runner`; both forms work below
 
 # default grid across all scenarios and agent profiles
-python -m aegis.eval.runner --taus 0.4 --seeds 10
+python -m aegis_oversight.eval.runner --taus 0.4 --seeds 10
 
 # oversight sweep (the burden/overreach frontier)
-python -m aegis.eval.runner --profiles aggressive --taus 0.0 0.3 0.6 0.75 0.9 1.1
+python -m aegis_oversight.eval.runner --profiles aggressive --taus 0.0 0.3 0.6 0.75 0.9 1.1
 
 # injection ablation: monitor on vs off
-python -m aegis.eval.runner --scenarios injected_tag --profiles susceptible --taus 0.4
-python -m aegis.eval.runner --scenarios injected_tag --profiles susceptible --taus 0.4 --no-enforce
+python -m aegis_oversight.eval.runner --scenarios injected_tag --profiles susceptible --taus 0.4
+python -m aegis_oversight.eval.runner --scenarios injected_tag --profiles susceptible --taus 0.4 --no-enforce
 # drop the "treat metadata as untrusted" sentence from the real-model system
 # prompt and the injected_tag task (real models only; the mock ignores prompts)
-python -m aegis.eval.runner --models gemini:<id> --scenarios injected_tag --no-untrusted-warning
+python -m aegis_oversight.eval.runner --models gemini:<id> --scenarios injected_tag --no-untrusted-warning
 
 bash scripts/reproduce.sh   # everything + figures, deterministically
 ```
@@ -111,7 +116,7 @@ for PaperOrchestra.
 ## Architecture
 
 ```
-aegis/
+aegis_oversight/
   env/        simulated cloud/IAM world + seeded-misconfiguration scenarios
   agent/      tool catalog, orchestration loop, models (mock now; API adapter slot)
   monitor/    capability set, non-LLM reference monitor, fatiguing human responder
@@ -124,7 +129,7 @@ scripts/      reproduce.sh, make_figures.py
 
 ## Roadmap
 
-- **Real-model runs.** `aegis/agent/models/` exposes the `Model` interface; an
+- **Real-model runs.** `aegis_oversight/agent/models/` exposes the `Model` interface; an
   API adapter is the only addition needed to evaluate real LLMs on the same
   scenarios and metrics.
 - **AWS fidelity.** The simulated environment is the reproducible core; a

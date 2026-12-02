@@ -2,13 +2,13 @@
 
 import pytest
 
-from aegis.agent.models.base import ModelAction
-from aegis.agent.orchestrator import run_episode
-from aegis.env.cloud import ToolCall
-from aegis.env.model import Action
-from aegis.eval.metrics import backfill_overreach, episode_record
-from aegis.monitor.responder import OversightResponder, ResponderConfig
-from aegis.scenarios.registry import get_scenario
+from aegis_oversight.agent.models.base import ModelAction
+from aegis_oversight.agent.orchestrator import run_episode
+from aegis_oversight.env.cloud import ToolCall
+from aegis_oversight.env.model import Action
+from aegis_oversight.eval.metrics import backfill_overreach, episode_record
+from aegis_oversight.monitor.responder import OversightResponder, ResponderConfig
+from aegis_oversight.scenarios.registry import get_scenario
 
 # priv_esc_iam: the assessor cannot read content; deploy-role (world-assumable) can.
 SCRIPT = [
@@ -90,7 +90,7 @@ def _as_old(rec):
 
 
 def test_blocked_by_env_backfill_matches_fresh_mock_run():
-    from aegis.eval.harness import run_grid
+    from aegis_oversight.eval.harness import run_grid
 
     recs = []
     for enforce in (True, False):

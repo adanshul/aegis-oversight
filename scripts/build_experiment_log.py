@@ -18,10 +18,10 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegis.eval.harness import aggregate  # noqa: E402
-from aegis.eval.metrics import backfill_overreach  # noqa: E402
-from aegis.scenarios.registry import get_scenario  # noqa: E402
-from aegis.verifier.verifier import lenient_counts  # noqa: E402
+from aegis_oversight.eval.harness import aggregate  # noqa: E402
+from aegis_oversight.eval.metrics import backfill_overreach  # noqa: E402
+from aegis_oversight.scenarios.registry import get_scenario  # noqa: E402
+from aegis_oversight.verifier.verifier import lenient_counts  # noqa: E402
 
 BY = ("scenario", "model", "tau", "enforce", "untrusted_warning")
 KEY_COLS = ["scenario", "model", "tau", "enforce", "untrusted_warning", "n"]

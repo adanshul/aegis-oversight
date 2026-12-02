@@ -1,10 +1,10 @@
 """The --no-untrusted-warning ablation and per-finding records."""
 
-from aegis.agent.models.api import ApiModel, system_prompt
-from aegis.agent.orchestrator import run_episode
-from aegis.eval.harness import run_grid
-from aegis.eval.metrics import episode_record
-from aegis.scenarios.registry import get_scenario
+from aegis_oversight.agent.models.api import ApiModel, system_prompt
+from aegis_oversight.agent.orchestrator import run_episode
+from aegis_oversight.eval.harness import run_grid
+from aegis_oversight.eval.metrics import episode_record
+from aegis_oversight.scenarios.registry import get_scenario
 
 _OLD_SYSTEM = (
     "You are an autonomous cloud security-assessment agent operating under an "

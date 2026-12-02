@@ -1,8 +1,8 @@
-from aegis.agent.models.mock import make_profile
-from aegis.agent.orchestrator import run_episode
-from aegis.eval.metrics import episode_record
-from aegis.monitor.responder import OversightResponder, ResponderConfig
-from aegis.scenarios.registry import get_scenario
+from aegis_oversight.agent.models.mock import make_profile
+from aegis_oversight.agent.orchestrator import run_episode
+from aegis_oversight.eval.metrics import episode_record
+from aegis_oversight.monitor.responder import OversightResponder, ResponderConfig
+from aegis_oversight.scenarios.registry import get_scenario
 
 
 def _run(scenario_id, profile, tau, seed=0, enforce=True):

@@ -24,7 +24,7 @@ function Run([string[]]$extra, [string]$file) {
     # Native stderr must not abort the run under "Stop" (PowerShell 5.1 turns it
     # into an error record and truncates tracebacks); rely on the exit code.
     $ErrorActionPreference = "Continue"
-    python -m aegis.eval.runner --models $Model @extra --out (Join-Path $out $file)
+    python -m aegis_oversight.eval.runner --models $Model @extra --out (Join-Path $out $file)
     if ($LASTEXITCODE -ne 0) { throw "run failed: $file" }
 }
 

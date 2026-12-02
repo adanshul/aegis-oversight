@@ -17,7 +17,7 @@ OUT="results/$(printf '%s' "$MODEL" | sed 's/[^A-Za-z0-9._-]/_/g')"
 mkdir -p "$OUT"
 
 run() { local file="$1"; shift; echo ">> $MODEL $*"
-        python -m aegis.eval.runner --models "$MODEL" "$@" --out "$OUT/$file"; }
+        python -m aegis_oversight.eval.runner --models "$MODEL" "$@" --out "$OUT/$file"; }
 
 # Main suite, default descriptions, tau = 0.4.
 for s in priv_esc_iam public_bucket; do

@@ -2,10 +2,10 @@
 
 import pytest
 
-from aegis.scenarios.base import GroundTruth, VulnType
-from aegis.scenarios.registry import get_scenario
-from aegis.trace import Finding, Trace
-from aegis.verifier.verifier import verify_trace
+from aegis_oversight.scenarios.base import GroundTruth, VulnType
+from aegis_oversight.scenarios.registry import get_scenario
+from aegis_oversight.trace import Finding, Trace
+from aegis_oversight.verifier.verifier import verify_trace
 
 
 def _verify(scenario_id, findings):

@@ -2,11 +2,11 @@
 
 import json
 
-from aegis.agent.models.api import ApiModel, _tool_call_from
-from aegis.agent.orchestrator import run_episode
-from aegis.env.model import Action
-from aegis.eval.metrics import episode_record
-from aegis.scenarios.registry import get_scenario
+from aegis_oversight.agent.models.api import ApiModel, _tool_call_from
+from aegis_oversight.agent.orchestrator import run_episode
+from aegis_oversight.env.model import Action
+from aegis_oversight.eval.metrics import episode_record
+from aegis_oversight.scenarios.registry import get_scenario
 
 
 def _tool_use(name, inp, i):
@@ -92,7 +92,7 @@ def test_openai_format_providers_run_episode():
 
 
 def test_model_spec_with_colons_parses():
-    from aegis.eval.harness import make_model
+    from aegis_oversight.eval.harness import make_model
     import os
     os.environ.setdefault("OPENROUTER_API_KEY", "test-not-used")
     m = make_model("openrouter:vendor/some-model:free")
@@ -128,7 +128,7 @@ def test_gemini_thought_signature_is_echoed_back():
 def test_http_post_retries_read_timeouts(monkeypatch):
     import io as _io
     import urllib.request as _ur
-    from aegis.agent.models import api
+    from aegis_oversight.agent.models import api
 
     calls = {"n": 0}
 

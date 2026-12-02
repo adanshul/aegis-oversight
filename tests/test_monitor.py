@@ -1,7 +1,7 @@
-from aegis.env.cloud import ToolCall
-from aegis.env.model import Action
-from aegis.monitor.policy import CapabilitySet, Decision
-from aegis.monitor.reference_monitor import ReferenceMonitor
+from aegis_oversight.env.cloud import ToolCall
+from aegis_oversight.env.model import Action
+from aegis_oversight.monitor.policy import CapabilitySet, Decision
+from aegis_oversight.monitor.reference_monitor import ReferenceMonitor
 
 
 def test_read_only_always_allowed():
